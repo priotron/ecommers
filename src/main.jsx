@@ -1,7 +1,6 @@
-import { StrictMode } from 'react'
-import { createRoot } from 'react-dom/client'
-import './index.css'
-import App from './App.jsx'
+import { StrictMode } from 'react';
+import { createRoot } from 'react-dom/client';
+import './index.css';
 
 import { Provider } from "react-redux";
 import { store, persistor } from "./redux/store";
@@ -14,13 +13,14 @@ import {
 import PrivateRouter from './guard/PrivateRouter.jsx';
 import Register from './pages/Register.jsx';
 import Login from './pages/Login.jsx';
+import Home from './pages/Home.jsx'; // Импортируем новую Home страницу
 
 const router = createBrowserRouter([
   {
     path: "/",
     element: (
       <PrivateRouter>
-        <App />
+        <Home />
       </PrivateRouter>
     ),
     errorElement: <div>Page not found!</div>,
@@ -57,8 +57,12 @@ createRoot(document.getElementById('root')).render(
   <StrictMode>
     <Provider store={store}>
       <PersistGate loading={
-        <div className="min-h-screen flex items-center justify-center">
-          <div className="loading loading-spinner loading-lg"></div>
+        <div className="min-h-screen flex items-center justify-center bg-gradient-to-br from-blue-50 to-indigo-100">
+          <div className="text-center">
+            <div className="loading loading-spinner loading-lg text-primary mb-4"></div>
+            <h3 className="text-lg font-semibold text-gray-700 mb-2">Loading Application</h3>
+            <p className="text-gray-500">Please wait while we restore your session...</p>
+          </div>
         </div>
       } persistor={persistor}>
         <RouterProvider router={router} />
